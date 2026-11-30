@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// Regras de segurança do Cloud Firestore do SuporteJá.
+// Cole este conteúdo em: Console do Firebase > Firestore Database > Regras.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isTecnico() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'tecnico';
+    }
+
+    function ownsTicket(ticketId) {
+      return get(/databases/$(database)/documents/tickets/$(ticketId)).data.createdById == request.auth.uid;
+    }
+
+    // Perfis: qualquer usuário logado lê; cada um só edita o próprio.
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Chamados: o dono vê os seus; o técnico vê todos.
+    match /tickets/{ticketId} {
+      allow read: if signedIn() &&
+        (resource.data.createdById == request.auth.uid || isTecnico());
+      allow create: if signedIn() &&
+        request.resource.data.createdById == request.auth.uid;
+      allow update: if signedIn() &&
+        (resource.data.createdById == request.auth.uid || isTecnico());
+      allow delete: if signedIn() && resource.data.createdById == request.auth.uid;
+
+      // Comentários / histórico do chamado.
+      match /comments/{commentId} {
+        allow read, create: if signedIn() && (ownsTicket(ticketId) || isTecnico());
+        allow delete: if signedIn() && ownsTicket(ticketId);
+      }
+    }
+  }
+}

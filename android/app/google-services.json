@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "640654798036",
+    "project_id": "suporteja-20556",
+    "storage_bucket": "suporteja-20556.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:640654798036:android:2f955cc28a40c687dd1f41",
+        "android_client_info": {
+          "package_name": "br.upf.suporte_ja"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCnrVZ1vFLZvEvgmuQQTfYKqIBY0W9gew8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

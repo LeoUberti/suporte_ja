@@ -1,0 +1,44 @@
+name: suporte_ja
+description: "SuporteJá - app para abertura e acompanhamento de chamados de suporte de TI."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase (autenticação + banco de dados na nuvem)
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  cloud_firestore: ^6.0.0
+
+  # Gerenciamento de estado
+  provider: ^6.1.2
+
+  # Persistência local (preferências do usuário)
+  shared_preferences: ^2.3.2
+
+  # Recursos do dispositivo
+  image_picker: ^1.1.2   # câmera / galeria
+  geolocator: ^14.0.0    # GPS
+  share_plus: ^11.0.0    # compartilhamento nativo
+
+  # Mapas (OpenStreetMap, sem chave de API)
+  flutter_map: ^8.1.1
+  latlong2: ^0.9.1
+
+  # Formatação de datas
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
